@@ -4,12 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SENTINEL — Discord Moderation, Security & Utility Bot</title>
-  <meta name="description" content="Sentinel is a Discord moderation, security, community, and utility bot. Early Access — Launch Ready." />
+  <meta name="description" content="Sentinel is a Discord moderation, security, community, and utility bot with slash and prefix commands." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-
 :root{
   --bg-deep:#070707;--bg-surface:#101010;--bg-card:#121212;
   --border:rgba(255,48,48,.18);--border-strong:rgba(255,48,48,.52);
@@ -34,7 +33,7 @@ a:hover{color:#fff}
 .nav-btn{background:transparent;border:1px solid transparent;color:var(--text-muted);font-family:inherit;font-size:.86rem;font-weight:600;padding:9px 13px;border-radius:9px;cursor:pointer;transition:all .2s}
 .nav-btn:hover{color:#fff;background:rgba(255,40,40,.08)}
 .nav-btn.active{color:#fff;background:rgba(220,25,25,.13);border-color:var(--border-strong)}
-.nav-cta{background:var(--red);color:#fff;font-weight:800;font-size:.83rem;letter-spacing:.04em;padding:10px 16px;border-radius:9px;border:1px solid #ff5555;box-shadow:0 0 22px rgba(237,37,37,.2);display:inline-flex;align-items:center;gap:6px}
+.nav-cta{background:var(--red);color:#fff;font-weight:800;font-size:.83rem;letter-spacing:.04em;padding:10px 16px;border-radius:9px;border:1px solid #ff5555;box-shadow:0 0 22px rgba(237,37,37,.2);display:inline-flex;align-items:center;gap:6px;transition:all .2s}
 .nav-cta:hover{background:#ff3838;color:#fff;box-shadow:0 0 28px rgba(237,37,37,.38)}
 .hamburger{display:none;background:#111;border:1px solid var(--border-strong);color:#fff;padding:8px 11px;border-radius:9px;cursor:pointer;font-size:1.2rem}
 .container{max-width:1220px;margin:0 auto;padding:0 26px}
@@ -52,6 +51,7 @@ h1{font-size:clamp(2.65rem,6vw,5.15rem);font-weight:900;letter-spacing:-.065em;l
 .hero p{font-size:1.06rem;color:var(--text-muted);max-width:690px;margin:0 0 30px}
 .hero-actions{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 21px;border-radius:8px;font-family:inherit;font-size:.88rem;font-weight:800;letter-spacing:.025em;cursor:pointer;transition:all .2s;border:1px solid transparent}
+.btn-lg{padding:17px 34px;font-size:1rem;letter-spacing:.05em;text-transform:uppercase}
 .btn-primary{background:var(--red);color:#fff;border-color:#ff5555;box-shadow:0 8px 26px rgba(237,37,37,.2)}
 .btn-primary:hover{transform:translateY(-2px);background:#ff3939;box-shadow:0 12px 32px rgba(237,37,37,.35);color:#fff}
 .btn-secondary{background:#111;color:var(--text);border-color:#393939}
@@ -68,8 +68,13 @@ h1{font-size:clamp(2.65rem,6vw,5.15rem);font-weight:900;letter-spacing:-.065em;l
 .card p{color:var(--text-muted);font-size:.9rem;margin-bottom:14px}
 .feature-list{list-style:none;display:grid;gap:7px;font-size:.86rem;color:#b4b4b9}
 .feature-list li::before{content:"// ";color:var(--red-bright);font-family:var(--font-mono);font-weight:700}
-.notice-box{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.28);border-left:3px solid #f59e0b;border-radius:8px;padding:17px 20px;color:#f4d58a;font-size:.9rem;margin-top:16px}
-.notice-box strong{color:#fff0c2}
+.install-hero{position:relative;text-align:center;max-width:780px;margin:0 auto 48px;padding:48px 34px;background:linear-gradient(145deg,rgba(26,10,10,.96),rgba(12,12,12,.98));border:1px solid var(--border-strong);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.install-hero::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:140px;height:3px;background:var(--red);box-shadow:0 0 18px rgba(255,40,40,.75)}
+.install-hero .hero-logo{margin:0 auto 20px}
+.install-hero h2{font-size:clamp(1.85rem,4vw,2.75rem);font-weight:900;letter-spacing:-.04em;text-transform:uppercase;margin-bottom:14px}
+.install-hero p{color:var(--text-muted);font-size:1rem;max-width:600px;margin:0 auto 28px}
+.install-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;background:rgba(237,37,37,.14);border:1px solid var(--border-strong);color:var(--red-bright);font-family:var(--font-mono);font-size:1.05rem;font-weight:800;margin-bottom:16px}
 .cmd-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:23px}
 .search-input{flex:1;min-width:240px;background:#101010;border:1px solid #333;color:var(--text);padding:13px 16px;border-radius:9px;font-family:inherit;font-size:.92rem;outline:none;transition:border-color .2s}
 .search-input:focus{border-color:var(--red)}
@@ -101,7 +106,6 @@ h1{font-size:clamp(2.65rem,6vw,5.15rem);font-weight:900;letter-spacing:-.065em;l
 .legal-doc h3{font-size:1.08rem;color:#fff;margin:25px 0 9px;padding-top:8px;scroll-margin-top:95px}
 .legal-doc p{color:var(--text-muted);margin-bottom:12px;font-size:.92rem}
 .legal-doc ul{margin:8px 0 16px 22px;color:var(--text-muted);font-size:.91rem;display:grid;gap:6px}
-.confirm-tag{display:inline-block;font-size:.68rem;font-weight:700;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);color:#f5cf7b;padding:2px 7px;border-radius:5px;margin-left:6px;vertical-align:middle}
 .support-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:19px}
 .invite-box{display:flex;align-items:center;gap:10px;background:#090909;border:1px solid #303030;border-radius:8px;padding:10px 13px;margin:16px 0;font-family:var(--font-mono);font-size:.82rem;color:#ff7777;overflow-x:auto}
 .invite-box span{flex:1;white-space:nowrap}
@@ -117,15 +121,14 @@ footer{border-top:1px solid #292929;padding:27px 0;margin-top:40px;background:rg
  .nav-links.open{display:flex}.nav-btn{text-align:left}.container{padding:0 18px}
  .view{padding:34px 0 62px}.hero{padding:48px 0 55px}.hero::before{inset:12px -8px 0}
  h1{font-size:clamp(2.55rem,13vw,4rem)}.hero p{font-size:.96rem}
+ .install-hero{padding:34px 20px}.btn-lg{width:100%}
  .section-header{text-align:left}.grid-3{grid-template-columns:1fr}.cmd-grid{grid-template-columns:1fr}
  .legal-doc{padding:22px}.legal-doc h1{font-size:1.65rem}.footer-inner{padding:0 18px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-
   </style>
 </head>
 <body>
-  <!-- Navigation -->
   <header class="navbar">
     <div class="nav-inner">
       <div class="brand" onclick="showView('home')">
@@ -147,11 +150,12 @@ footer{border-top:1px solid #292929;padding:27px 0;margin-top:40px;background:rg
 
       <nav class="nav-links" id="navLinks">
         <button class="nav-btn active" data-view="home" onclick="showView('home')">Home</button>
+        <button class="nav-btn" data-view="add" onclick="showView('add')">Add Bot</button>
         <button class="nav-btn" data-view="commands" onclick="showView('commands')">Commands</button>
         <button class="nav-btn" data-view="terms" onclick="showView('terms')">Terms of Service</button>
         <button class="nav-btn" data-view="privacy" onclick="showView('privacy')">Privacy Policy</button>
         <button class="nav-btn" data-view="support" onclick="showView('support')">Support</button>
-        <a class="nav-cta" id="navSupportLink" href="https://discord.gg/H9vQ6W5kc" target="_blank" rel="noopener noreferrer">Join Support</a>
+        <a class="nav-cta" id="navInviteLink" href="https://discord.com/oauth2/authorize?client_id=1583323355799625820" target="_blank" rel="noopener noreferrer">Add to Discord</a>
       </nav>
     </div>
   </header>
@@ -162,7 +166,7 @@ footer{border-top:1px solid #292929;padding:27px 0;margin-top:40px;background:rg
       <div class="hero">
         <div class="pill">
           <span class="pill-dot"></span>
-          <span>Early Access • Launch Ready</span>
+          <span>Moderation • Security • Utility</span>
         </div>
 
         <svg class="hero-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -172,11 +176,12 @@ footer{border-top:1px solid #292929;padding:27px 0;margin-top:40px;background:rg
         </svg>
 
         <h1>Protect &amp; Power Your Server with <span class="gradient-text">SENTINEL</span></h1>
-        <p>A lightweight Discord moderation, security, community, and utility bot supporting both slash (<code>/</code>) and prefix (<code>:</code>) commands — built with SQLite persistence and transparent controls.</p>
+        <p>A Discord moderation, security, community, and utility bot supporting both slash (<code>/</code>) and prefix (<code>:</code>) commands with persistent storage and transparent controls.</p>
 
         <div class="hero-actions">
-          <button class="btn btn-primary" onclick="showView('commands')">Browse Commands</button>
-          <a class="btn btn-secondary" id="heroSupportLink" href="https://discord.gg/H9vQ6W5kc" target="_blank" rel="noopener noreferrer">Official Support Server</a>
+          <a class="btn btn-primary" id="heroInviteLink" href="https://discord.com/oauth2/authorize?client_id=1583323355799625820" target="_blank" rel="noopener noreferrer">Add Sentinel to Discord</a>
+          <button class="btn btn-secondary" onclick="showView('commands')">Browse Commands</button>
+          <a class="btn btn-secondary" id="heroSupportLink" href="https://discord.gg/gHG79x7hh" target="_blank" rel="noopener noreferrer">Join Support Server</a>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,55,55,.18);font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;color:#8f8f96;">
           <span style="color:#ff5555;">■</span> MODERATION
@@ -188,7 +193,7 @@ footer{border-top:1px solid #292929;padding:27px 0;margin-top:40px;background:rg
 
       <div class="section-header">
         <h2>Core Capabilities</h2>
-        <p>Everything included in the current Sentinel build — no inflated stats or fictional features.</p>
+        <p>Purpose-built tools to defend your community and streamline server management.</p>
       </div>
 
       <div class="grid-3">
@@ -224,16 +229,54 @@ footer{border-top:1px solid #292929;padding:27px 0;margin-top:40px;background:rg
           <p>Engage members with XP levels, economy, tickets, giveaways, and easy server setup tools.</p>
           <ul class="feature-list">
             <li>XP, levels, leaderboards &amp; achievements</li>
-            <li>Coins, daily/work, shop &amp; inventory</li>
+            <li>Coins, daily/work &amp; shop</li>
             <li>Support tickets &amp; self-assignable roles</li>
             <li>Polls, suggestions, counting &amp; birthdays</li>
             <li>Reaction roles &amp; scheduled announcements</li>
           </ul>
         </div>
       </div>
+    </section>
 
-      <div class="notice-box">
-        <strong>Transparency Note:</strong> Sentinel is currently in <strong>Early Access</strong> and has not been deployed to public production servers yet. Features requiring external infrastructure — such as a web dashboard, automatic anti-nuke actions, full Discord server backups, temporary voice channels, and music playback — are <strong>not active</strong> in this build.
+    <!-- ADD BOT VIEW -->
+    <section id="view-add" class="view">
+      <div class="install-hero">
+        <svg class="hero-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 6L10 15V30C10 43.8 19.4 55.6 32 59C44.6 55.6 54 43.8 54 30V15L32 6Z" fill="rgba(220,25,25,0.12)" stroke="url(#shieldGrad)" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M32 16L18 22V31.5C18 40.5 24 48.2 32 51C40 48.2 46 40.5 46 31.5V22L32 16Z" fill="url(#shieldGrad)" opacity="0.2"/>
+          <path d="M25 32L30 37L40 26" stroke="#ff4545" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h2>Deploy <span class="gradient-text">SENTINEL</span> to Your Server</h2>
+        <p>Install Sentinel in seconds to activate moderation tools, anti-spam protection, logging, and community utilities across your Discord server.</p>
+        <div class="install-actions">
+          <a class="btn btn-primary btn-lg" id="addPageInviteLink" href="https://discord.com/oauth2/authorize?client_id=1583323355799625820" target="_blank" rel="noopener noreferrer">ADD SENTINEL TO DISCORD</a>
+          <a class="btn btn-secondary btn-lg" id="addPageSupportLink" href="https://discord.gg/gHG79x7hh" target="_blank" rel="noopener noreferrer">Join Support Server</a>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2>3-Step Installation Guide</h2>
+        <p>Get Sentinel online and protecting your community in under two minutes.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="step-num">01</div>
+          <h3>Authorize Sentinel</h3>
+          <p>Click <strong>ADD SENTINEL TO DISCORD</strong> above, select your server from the Discord authorization screen, and confirm the requested permissions.</p>
+        </div>
+
+        <div class="card">
+          <div class="step-num">02</div>
+          <h3>Set Role Position</h3>
+          <p>In your Discord Server Settings under <strong>Roles</strong>, drag the Sentinel role above the member roles it needs to moderate or manage.</p>
+        </div>
+
+        <div class="card">
+          <div class="step-num">03</div>
+          <h3>Configure Logs &amp; Security</h3>
+          <p>Run <code>/setlogchannel</code> to enable moderation logging and <code>/securityhealth</code> to verify your server configuration is ready.</p>
+        </div>
       </div>
     </section>
 
@@ -310,7 +353,7 @@ footer{border-top:1px solid #292929;padding:27px 0;margin-top:40px;background:rg
           <p>These Terms may be updated occasionally. Continued use of Sentinel after changes means you accept the updated Terms.</p>
 
           <h3 id="tos-8">8. Contact</h3>
-          <p>For questions or support, visit our official Sentinel Support Discord server: <a href="https://discord.gg/H9vQ6W5kc" target="_blank" rel="noopener noreferrer">https://discord.gg/H9vQ6W5kc</a></p>
+          <p>For questions or support, visit our official Sentinel Support Discord server: <a href="https://discord.gg/gHG79x7hh" target="_blank" rel="noopener noreferrer">https://discord.gg/gHG79x7hh</a></p>
 
           <p style="margin-top:24px; color:#fff; font-weight:600;">By using Sentinel, you acknowledge that you have read and accepted these Terms.</p>
         </article>
@@ -363,17 +406,17 @@ footer{border-top:1px solid #292929;padding:27px 0;margin-top:40px;background:rg
           <h3 id="priv-3">3. Message Information</h3>
           <p>Sentinel may process messages to provide moderation and security features. Message information should only be retained when necessary for an enabled feature, such as moderation logs or message-snipe functionality.</p>
 
-          <h3 id="priv-4">4. Data Storage and Security <span class="confirm-tag">Confirm host before publishing</span></h3>
+          <h3 id="priv-4">4. Data Storage and Security</h3>
           <p>We aim to protect stored information using reasonable security measures. However, no online service can guarantee complete security.</p>
-          <p>In the current source code, Sentinel stores server data locally in an SQLite database (<code>sentinel.sqlite3</code>), including warnings, counters, settings, tickets, birthdays, economy balances, inventory, anonymous feedback, giveaways, reaction roles, scheduled announcements, and deleted-message snipes.</p>
+          <p>Sentinel stores server data including warnings, counters, settings, tickets, birthdays, economy balances, anonymous feedback, giveaways, reaction roles, scheduled announcements, and deleted-message snipes solely to operate enabled bot features.</p>
 
           <h3 id="priv-5">5. Data Sharing</h3>
           <p>We do not sell personal information.</p>
           <p>Information may be processed through Discord and infrastructure providers required to operate Sentinel. We do not intentionally disclose stored information to unrelated third parties.</p>
 
-          <h3 id="priv-6">6. Data Retention and Deletion <span class="confirm-tag">Confirm retention schedule</span></h3>
+          <h3 id="priv-6">6. Data Retention and Deletion</h3>
           <p>Information is retained only as long as necessary for the relevant features and operational purposes.</p>
-          <p>Server administrators may contact the Sentinel support team to request assistance with data-related questions or deletion requests. Note that deleted-message entries stored for <code>/snipe</code> remain in the database until a moderator runs <code>/clearsnipe</code>.</p>
+          <p>Server administrators may contact the Sentinel support team to request assistance with data-related questions or deletion requests. Note that deleted-message entries stored for <code>/snipe</code> remain until a moderator runs <code>/clearsnipe</code>.</p>
 
           <h3 id="priv-7">7. Children's Privacy</h3>
           <p>Sentinel is a Discord bot and is subject to Discord's age requirements. We do not intentionally collect information beyond what is necessary to provide the Bot's functionality.</p>
@@ -382,7 +425,7 @@ footer{border-top:1px solid #292929;padding:27px 0;margin-top:40px;background:rg
           <p>This Privacy Policy may be updated as Sentinel changes. Updates will be published through our official support channels.</p>
 
           <h3 id="priv-9">9. Contact</h3>
-          <p>For privacy questions or data requests, contact the Sentinel team through the official Sentinel Support Discord server: <a href="https://discord.gg/H9vQ6W5kc" target="_blank" rel="noopener noreferrer">https://discord.gg/H9vQ6W5kc</a></p>
+          <p>For privacy questions or data requests, contact the Sentinel team through the official Sentinel Support Discord server: <a href="https://discord.gg/gHG79x7hh" target="_blank" rel="noopener noreferrer">https://discord.gg/gHG79x7hh</a></p>
         </article>
       </div>
     </section>
@@ -400,22 +443,22 @@ footer{border-top:1px solid #292929;padding:27px 0;margin-top:40px;background:rg
           <h3>Official Support Discord</h3>
           <p>Join the Sentinel Support server for updates, bug reports, configuration help, and privacy requests.</p>
           <div class="invite-box">
-            <span id="inviteUrlText">https://discord.gg/H9vQ6W5kc</span>
-            <button class="copy-btn" onclick="copyText('https://discord.gg/H9vQ6W5kc', this)">Copy</button>
+            <span id="inviteUrlText">https://discord.gg/gHG79x7hh</span>
+            <button class="copy-btn" onclick="copyText('https://discord.gg/gHG79x7hh', this)">Copy</button>
           </div>
-          <a class="btn btn-primary" href="https://discord.gg/H9vQ6W5kc" target="_blank" rel="noopener noreferrer" style="width:100%;">Open Support Server</a>
+          <a class="btn btn-primary" id="supportCardLink" href="https://discord.gg/gHG79x7hh" target="_blank" rel="noopener noreferrer" style="width:100%;">Join Support Server</a>
         </div>
 
         <div class="card">
           <div class="card-icon">⚙️</div>
-          <h3>Quick Setup Checklist</h3>
-          <p>Before inviting Sentinel to a server, make sure these items are configured:</p>
+          <h3>Server Setup Checklist</h3>
+          <p>After adding Sentinel to your server, follow these quick steps to get everything running:</p>
           <ul class="feature-list">
-            <li>Enable <strong>Server Members Intent</strong> in the Discord Developer Portal</li>
-            <li>Enable <strong>Message Content Intent</strong> in the Developer Portal</li>
-            <li>Set <code>DISCORD_BOT_TOKEN</code> in your host's environment variables</li>
             <li>Move Sentinel's role above any roles it needs to manage</li>
-            <li>Run <code>/setlogchannel</code> after adding the bot to enable logs</li>
+            <li>Run <code>/setlogchannel</code> to enable moderation &amp; security logs</li>
+            <li>Run <code>/securityhealth</code> to verify your server configuration</li>
+            <li>Use <code>/setverifiedrole</code> to configure member verification</li>
+            <li>Run <code>/help</code> anytime to browse commands in Discord</li>
           </ul>
         </div>
       </div>
@@ -424,9 +467,10 @@ footer{border-top:1px solid #292929;padding:27px 0;margin-top:40px;background:rg
 
   <footer>
     <div class="footer-inner">
-      <div>&copy; 2026 SENTINEL Discord Bot • Early Access</div>
+      <div>&copy; 2026 SENTINEL Discord Bot</div>
       <div class="footer-links">
         <button onclick="showView('home')">Home</button>
+        <button onclick="showView('add')">Add Bot</button>
         <button onclick="showView('commands')">Commands</button>
         <button onclick="showView('terms')">Terms of Service</button>
         <button onclick="showView('privacy')">Privacy Policy</button>
@@ -436,14 +480,11 @@ footer{border-top:1px solid #292929;padding:27px 0;margin-top:40px;background:rg
   </footer>
 
   <script>
-    // ============================================================
-    // EASY EDIT CONFIG — Update your links here anytime
-    // ============================================================
     const CONFIG = {
-      supportServerUrl: "https://discord.gg/H9vQ6W5kc"
+      botInviteUrl: "https://discord.com/oauth2/authorize?client_id=1583323355799625820",
+      supportServerUrl: "https://discord.gg/gHG79x7hh"
     };
 
-    // Real commands from sentinel_full_wishlist_dual (2).py
     const COMMANDS = [
       // Moderation
       { name: "warn", category: "Moderation", perm: "Moderate Members", desc: "Warn a member and log the reason." },
@@ -490,8 +531,6 @@ footer{border-top:1px solid #292929;padding:27px 0;margin-top:40px;background:rg
       { name: "daily", category: "Economy", perm: "", desc: "Claim your daily coin reward." },
       { name: "work", category: "Economy", perm: "", desc: "Earn a small random coin reward." },
       { name: "shop", category: "Economy", perm: "", desc: "Browse items available for server coins." },
-      { name: "buy", category: "Economy", perm: "", desc: "Buy an item from the Sentinel shop." },
-      { name: "inventory", category: "Economy", perm: "", desc: "View items owned in this server." },
       { name: "profile", category: "Economy", perm: "", desc: "View a member's Sentinel profile." },
       { name: "achievements", category: "Economy", perm: "", desc: "View earned Sentinel achievements." },
       { name: "memberstats", category: "Economy", perm: "", desc: "Show basic member activity counters." },
@@ -506,9 +545,9 @@ footer{border-top:1px solid #292929;padding:27px 0;margin-top:40px;background:rg
       { name: "security", category: "Info & Setup", perm: "Manage Server", desc: "Show Sentinel's active security checks." },
       { name: "securityhealth", category: "Info & Setup", perm: "Manage Server", desc: "Run a quick configuration health check." },
       { name: "audit", category: "Info & Setup", perm: "View Audit Log", desc: "Show recent audit log actions." },
-      { name: "backupinfo", category: "Info & Setup", perm: "Manage Server", desc: "Show what Sentinel records in its SQLite DB." },
+      { name: "backupinfo", category: "Info & Setup", perm: "Manage Server", desc: "Show what data Sentinel stores for your server." },
       { name: "config", category: "Info & Setup", perm: "Manage Server", desc: "View Sentinel's current basic configuration." },
-      { name: "setup", category: "Info & Setup", perm: "Administrator", desc: "Show hosting setup instructions." },
+      { name: "setup", category: "Info & Setup", perm: "Administrator", desc: "Show setup instructions for your server." },
       { name: "setlogchannel", category: "Info & Setup", perm: "Manage Server", desc: "Set the moderation/security log channel." },
       { name: "setwelcome", category: "Info & Setup", perm: "Manage Server", desc: "Set the welcome channel." },
       { name: "setgoodbye", category: "Info & Setup", perm: "Manage Server", desc: "Set the goodbye channel." },
@@ -600,16 +639,19 @@ footer{border-top:1px solid #292929;padding:27px 0;margin-top:40px;background:rg
       `).join("");
     }
 
-    // Apply config & handle initial hash route
-    document.getElementById("navSupportLink").href = CONFIG.supportServerUrl;
+    document.getElementById("navInviteLink").href = CONFIG.botInviteUrl;
+    document.getElementById("heroInviteLink").href = CONFIG.botInviteUrl;
+    document.getElementById("addPageInviteLink").href = CONFIG.botInviteUrl;
     document.getElementById("heroSupportLink").href = CONFIG.supportServerUrl;
+    document.getElementById("addPageSupportLink").href = CONFIG.supportServerUrl;
+    document.getElementById("supportCardLink").href = CONFIG.supportServerUrl;
     document.getElementById("inviteUrlText").textContent = CONFIG.supportServerUrl;
 
     renderFilters();
     renderCommands();
 
     const initialHash = window.location.hash.replace("#", "");
-    if (["home", "commands", "terms", "privacy", "support"].includes(initialHash)) {
+    if (["home", "add", "commands", "terms", "privacy", "support"].includes(initialHash)) {
       showView(initialHash);
     }
   </script>
